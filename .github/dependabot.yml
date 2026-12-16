@@ -1,0 +1,38 @@
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/New_York
+    open-pull-requests-limit: 10
+    groups:
+      ui-sdk:
+        patterns:
+          - "@ui-sdk/*"
+      ai-sdk:
+        patterns:
+          - ai
+          - "@ai-sdk/*"
+      react:
+        patterns:
+          - react
+          - react-dom
+          - "@types/react*"
+      tailwind:
+        patterns:
+          - tailwindcss
+          - "@tailwindcss/*"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/New_York
+    groups:
+      actions:
+        patterns:
+          - "*"
