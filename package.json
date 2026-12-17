@@ -6,13 +6,13 @@
     "dev": "vite --mode static",
     "typecheck": "tsc --noEmit",
     "build": "bun run typecheck && vite build --mode static",
-    "preview": "vite preview --mode static",
-    "deploy:cloudflare": "bun run typecheck && cf build && cf deploy --prebuilt"
+    "preview": "vite preview --mode static"
   },
   "packageManager": "bun@1.4.5",
   "type": "module",
   "dependencies": {
     "@ai-sdk/react": "4.0.203",
+    "@contentauth/c2pa-web": "0.17.3",
     "@ui-sdk/core": "0.1.0-beta.25",
     "@ui-sdk/react": "0.1.0-beta.25",
     "ai": "7.1.7",

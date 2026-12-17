@@ -11,6 +11,7 @@ import {
   Square,
   Box,
   Layers,
+  ShieldCheck,
   LoaderCircle,
   X,
 } from "lucide-react";
@@ -31,6 +32,10 @@ const ratios: Record<string, string> = {
   "1024x1024": "1:1",
   "1536x1024": "3:2",
   "1024x1536": "2:3",
+  "1536x1152": "4:3",
+  "1152x1536": "3:4",
+  "1536x864": "16:9",
+  "864x1536": "9:16",
   auto: "自动",
 };
 let initial = defaults,
@@ -154,28 +159,27 @@ function App() {
     options: Record<string, string>,
   ) {
     return (
-      <label>
-        {label}
-        <select
-          value={s[k]}
-          onChange={(e) =>
-            update({
-              [k]: k === "count" ? Number(e.target.value) : e.target.value,
-            })
-          }
-        >
-          {Object.entries(options).map(([v, l]) => (
-            <option value={v} key={v}>
-              {l}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="parameter-field">
+        <span>{label}</span>
+        <Pop name={label} label={options[s[k]]}>
+          <Choices
+            options={options}
+            value={String(s[k])}
+            change={(value) =>
+              update({ [k]: k === "count" ? Number(value) : value })
+            }
+          />
+        </Pop>
+      </div>
     );
   }
   return (
     <>
       <header>
+        <a className="header-link" href="/verify">
+          <ShieldCheck size={19} />
+          图片验证
+        </a>
         <Button
           size="icon"
           variant="ghost"
@@ -426,4 +430,10 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+const root = createRoot(document.getElementById("root")!);
+if (/^\/verify\/?$/.test(window.location.pathname)) {
+  document.documentElement.classList.toggle("dark", initial.dark);
+  void import("./verify").then(({ Verify }) => root.render(<Verify />));
+} else {
+  root.render(<App />);
+}

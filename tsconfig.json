@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "noUnusedLocals": true
   },
-  "include": ["src", "tests", "vite.config.ts", "cloudflare.config.ts"]
+  "include": ["src", "tests", "vite.config.ts"]
 }

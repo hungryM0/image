@@ -3,6 +3,6 @@ import { defineConfig } from "cf/config";
 export default defineConfig({
   worker: {
     name: "image",
-    compatibilityDate: "2026-12-16",
+    compatibilityDate: "2026-12-17",
   },
 });
